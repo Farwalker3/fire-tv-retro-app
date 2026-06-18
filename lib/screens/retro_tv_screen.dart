@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
-import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
 
 /// Channel definition — mirrors the JS CHANNEL_REGISTRY.
 class _Channel {
@@ -22,7 +21,7 @@ class _Channel {
 ///   Select/Enter → EPG guide (Nightstation) or Power toggle (retro sites)
 ///   Back → Return to Nightstation / close EPG
 class NightstationScreen extends StatefulWidget {
-  const NightstationScreen({Key? key}) : super(key: key);
+  const NightstationScreen({super.key});
 
   @override
   State<NightstationScreen> createState() => _NightstationScreenState();
@@ -34,8 +33,7 @@ class _NightstationScreenState extends State<NightstationScreen>
   bool _isLoading = true;
   bool _isBackgrounded = false;
 
-  // TODO: Change to 'https://tv.kodair.us/' for production
-  static const _nightstationUrl = 'http://192.168.1.200:8091/';
+  static const _nightstationUrl = 'https://tv.kodair.us/';
 
   /// Master channel list — Up/Down cycles through these from any screen
   static const List<_Channel> _channels = [

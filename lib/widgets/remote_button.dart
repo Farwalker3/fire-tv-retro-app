@@ -10,14 +10,14 @@ class RemoteButton extends StatefulWidget {
   final bool isLarge;
 
   const RemoteButton({
-    Key? key,
+    super.key,
     required this.label,
     this.icon,
     required this.onPressed,
     this.activeColor = const Color(0xFF00E5FF), // Cyber Cyan
     this.focusNode,
     this.isLarge = false,
-  }) : super(key: key);
+  });
 
   @override
   State<RemoteButton> createState() => _RemoteButtonState();
@@ -101,26 +101,26 @@ class _RemoteButtonState extends State<RemoteButton> {
                 ),
                 decoration: BoxDecoration(
                   color: _isFocused
-                      ? widget.activeColor.withOpacity(0.2)
-                      : Colors.black.withOpacity(0.4),
+                      ? widget.activeColor.withValues(alpha:0.2)
+                      : Colors.black.withValues(alpha:0.4),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
                     color: _isFocused
                         ? widget.activeColor
-                        : Colors.white.withOpacity(0.15),
+                        : Colors.white.withValues(alpha:0.15),
                     width: _isFocused ? 2.5 : 1.0,
                   ),
                   boxShadow: _isFocused
                       ? [
                           BoxShadow(
-                            color: widget.activeColor.withOpacity(0.5),
+                            color: widget.activeColor.withValues(alpha:0.5),
                             blurRadius: 12,
                             spreadRadius: 2,
                           ),
                         ]
                       : [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.2),
+                            color: Colors.black.withValues(alpha:0.2),
                             blurRadius: 4,
                             offset: const Offset(0, 2),
                           ),
@@ -148,7 +148,7 @@ class _RemoteButtonState extends State<RemoteButton> {
                   textAlign: TextAlign.center,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: _isFocused ? Colors.white : Colors.white.withOpacity(0.9),
+                    color: _isFocused ? Colors.white : Colors.white.withValues(alpha:0.9),
                     fontSize: widget.isLarge ? 14 : 12,
                     fontWeight: _isFocused ? FontWeight.bold : FontWeight.w500,
                     letterSpacing: 0.5,
