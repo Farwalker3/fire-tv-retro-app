@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nightstation — Dusk to Dawn TV</title>
+    <meta name="description" content="Nightstation by Dotcoon — curated dusk-to-dawn television broadcasting.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@400;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- VIDEO PLAYER LAYER -->
+    <div id="video-layer">
+        <div id="youtube-player-wrap"><div id="yt-player"></div></div>
+        <video id="mp4-player" autoplay></video>
+        <iframe id="iframe-player" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+    </div>
+
+    <!-- CRT OVERLAY (scanlines + vignette) -->
+    <div id="crt-overlay"></div>
+
+    <!-- EPG GUIDE OVERLAY -->
+    <div id="epg-overlay" class="hidden">
+        <div id="epg-header">
+            <div id="epg-marquee">
+                <span id="epg-ticker"></span>
+            </div>
+            <div id="epg-branding">
+                <img src="Dotcoon.jpg" alt="Nightstation" id="epg-logo">
+                <div id="epg-clock">
+                    <div id="epg-date"></div>
+                    <div id="epg-time"></div>
+                </div>
+                <div id="epg-weather">
+                    <span id="weather-icon">🌙</span>
+                    <span id="weather-temp">--°</span>
+                    <span id="weather-desc"></span>
+                </div>
+            </div>
+        </div>
+        <div id="epg-body">
+            <div id="epg-channels">
+                <div class="epg-channel active" data-ch="ns">
+                    <span class="ch-num">001</span>
+                    <span class="ch-name">NIGHTSTATION</span>
+                </div>
+                <div class="epg-channel" data-ch="retro50">
+                    <span class="ch-num">002</span>
+                    <span class="ch-name">50s TV</span>
+                </div>
+                <div class="epg-channel" data-ch="retro60">
+                    <span class="ch-num">003</span>
+                    <span class="ch-name">60s TV</span>
+                </div>
+                <div class="epg-channel" data-ch="retro70">
+                    <span class="ch-num">004</span>
+                    <span class="ch-name">70s TV</span>
+                </div>
+                <div class="epg-channel" data-ch="retro80">
+                    <span class="ch-num">005</span>
+                    <span class="ch-name">80s TV</span>
+                </div>
+                <div class="epg-channel" data-ch="retro90">
+                    <span class="ch-num">006</span>
+                    <span class="ch-name">90s TV</span>
+                </div>
+                <div class="epg-channel" data-ch="retro00">
+                    <span class="ch-num">007</span>
+                    <span class="ch-name">2000s TV</span>
+                </div>
+                <div class="epg-channel" data-ch="chill">
+                    <span class="ch-num">008</span>
+                    <span class="ch-name">CHILLHOP</span>
+                </div>
+            </div>
+            <div id="epg-schedule">
+                <div id="schedule-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INFO BAR (bottom ticker) -->
+    <div id="info-bar">
+        <div id="info-logo">NS</div>
+        <div id="info-time"></div>
+        <div id="info-divider">│</div>
+        <div id="info-now">Loading...</div>
+        <div id="info-divider2">│</div>
+        <div id="info-next">UP NEXT: --</div>
+        <div id="info-weather-mini">
+            <span id="info-weather-icon">🌙</span>
+            <span id="info-weather-temp">--°</span>
+        </div>
+    </div>
+
+    <!-- OFF-AIR SIGN -->
+    <div id="off-air-screen" class="hidden">
+        <img src="Dotcoon.jpg" alt="Nightstation" class="offair-logo">
+        <div class="offair-text">OFF AIR</div>
+        <div class="offair-sub">Broadcasting resumes at dusk</div>
+        <div class="offair-hint">Press ▲▼ to browse channels</div>
+    </div>
+
+    <!-- LOADING SCREEN -->
+    <div id="loading-screen">
+        <img src="Dotcoon.jpg" alt="Nightstation" class="loading-logo">
+        <div class="loading-text">NIGHTSTATION</div>
+        <div class="loading-sub">Tuning in...</div>
+        <div class="loading-spinner"></div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="nightstation.js"></script>
+</body>
+</html>

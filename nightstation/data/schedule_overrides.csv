@@ -1,0 +1,9 @@
+date,time,content_id,theme_tags,block_name
+*,18:00,ns-b01,nightstation,Nightstation Sign-On
+*,18:05,ns-demo01,"animation,comedy",Evening Animation Block
+*,18:20,ns-s01,,Station Break
+*,18:25,ns-demo02,"animation,drama",Evening Animation Block
+*,18:40,ns-demo04,"synthwave,retro",Late Night Music
+*,20:00,ns-demo03,"scifi,drama",Sci-Fi Block
+*,20:15,ns-demo05,"vaporwave,retro",Vaporwave Hour
+*,21:00,ns-demo06,"90s,nostalgia",90s Nostalgia

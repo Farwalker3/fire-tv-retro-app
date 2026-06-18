@@ -1,0 +1,395 @@
+/* ============================================================
+   NIGHTSTATION — Dusk to Dawn TV
+   Retro Comcast Cable EPG Aesthetic
+   ============================================================ */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    /* Classic EPG Palette */
+    --epg-navy: #000044;
+    --epg-dark: #000022;
+    --epg-blue: #0a0a5c;
+    --epg-yellow: #FFD700;
+    --epg-cyan: #00E5FF;
+    --epg-teal: #2db8a0;
+    --epg-magenta: #ff007f;
+    --epg-white: #f0f0f0;
+    --epg-dim: rgba(255,255,255,0.35);
+    --epg-row-alt: rgba(20, 20, 80, 0.6);
+    --epg-row-active: rgba(0, 229, 255, 0.15);
+    --epg-border: rgba(255, 255, 255, 0.08);
+
+    /* Nightstation Brand */
+    --ns-teal: #2db8a0;
+    --ns-dark: #0a0f1a;
+
+    /* Fonts */
+    --font-mono: 'VT323', monospace;
+    --font-sans: 'Inter', 'Outfit', sans-serif;
+}
+
+html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #000;
+    color: var(--epg-white);
+    font-family: var(--font-sans);
+    cursor: none;
+}
+
+/* ============================================================
+   VIDEO PLAYER LAYER
+   ============================================================ */
+#video-layer {
+    position: fixed; inset: 0;
+    z-index: 1;
+    background: #000;
+}
+
+#youtube-player-wrap {
+    position: absolute; inset: 0;
+    display: none;
+}
+#youtube-player-wrap iframe, #yt-player {
+    width: 100% !important; height: 100% !important;
+}
+
+#mp4-player {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: contain;
+    display: none;
+}
+
+#iframe-player {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border: none;
+    display: none;
+}
+
+/* ============================================================
+   CRT OVERLAY
+   ============================================================ */
+#crt-overlay {
+    position: fixed; inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0,0,0,0.06) 2px,
+            rgba(0,0,0,0.06) 4px
+        );
+}
+#crt-overlay::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.45) 100%);
+}
+
+/* ============================================================
+   INFO BAR (bottom)
+   ============================================================ */
+#info-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 10;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    background: linear-gradient(180deg, rgba(0,0,40,0.92) 0%, rgba(0,0,20,0.98) 100%);
+    border-top: 2px solid var(--epg-yellow);
+    font-family: var(--font-mono);
+    font-size: 18px;
+    transition: opacity 0.8s ease;
+    opacity: 0.9;
+}
+#info-bar.dim { opacity: 0.15; }
+
+#info-logo {
+    font-weight: 700;
+    color: var(--ns-teal);
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px var(--ns-teal);
+}
+#info-time { color: var(--epg-yellow); }
+#info-divider, #info-divider2 { color: rgba(255,255,255,0.2); }
+#info-now { color: var(--epg-white); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#info-next { color: var(--epg-cyan); font-size: 15px; }
+#info-weather-mini {
+    margin-left: auto;
+    display: flex; align-items: center; gap: 4px;
+    color: var(--epg-yellow);
+    font-size: 16px;
+}
+
+/* ============================================================
+   EPG GUIDE OVERLAY
+   ============================================================ */
+#epg-overlay {
+    position: fixed; inset: 0;
+    z-index: 20;
+    background: rgba(0, 0, 30, 0.95);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    transition: opacity 0.3s ease;
+}
+#epg-overlay.hidden { display: none; }
+
+/* EPG Header */
+#epg-header {
+    flex-shrink: 0;
+    background: linear-gradient(90deg, var(--epg-navy) 0%, #0a0a6e 100%);
+    border-bottom: 3px solid var(--epg-yellow);
+    padding: 8px 20px;
+}
+#epg-marquee {
+    overflow: hidden;
+    height: 22px;
+    border-bottom: 1px solid var(--epg-border);
+    margin-bottom: 6px;
+}
+#epg-ticker {
+    display: inline-block;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: var(--epg-yellow);
+    animation: ticker 30s linear infinite;
+    letter-spacing: 1px;
+}
+@keyframes ticker {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-200%); }
+}
+
+#epg-branding {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+#epg-logo {
+    height: 50px;
+    border-radius: 4px;
+}
+#epg-clock {
+    font-family: var(--font-mono);
+}
+#epg-date {
+    font-size: 16px;
+    color: var(--epg-dim);
+    letter-spacing: 1px;
+}
+#epg-time {
+    font-size: 28px;
+    color: var(--epg-yellow);
+    text-shadow: 0 0 6px rgba(255,215,0,0.4);
+    letter-spacing: 2px;
+}
+#epg-weather {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    color: var(--epg-cyan);
+}
+
+/* EPG Body: Channel List + Schedule */
+#epg-body {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+/* Channel Column */
+#epg-channels {
+    width: 200px;
+    flex-shrink: 0;
+    background: var(--epg-dark);
+    border-right: 2px solid var(--epg-yellow);
+    overflow-y: auto;
+}
+.epg-channel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--epg-border);
+    font-family: var(--font-mono);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.epg-channel:hover, .epg-channel.focused {
+    background: var(--epg-row-active);
+}
+.epg-channel.active {
+    background: rgba(0, 229, 255, 0.2);
+    border-left: 3px solid var(--epg-cyan);
+}
+.ch-num {
+    font-size: 18px;
+    color: var(--epg-yellow);
+    min-width: 40px;
+    font-weight: 700;
+}
+.ch-name {
+    font-size: 16px;
+    color: var(--epg-white);
+    letter-spacing: 1px;
+}
+
+/* Schedule Column */
+#epg-schedule {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 16px;
+}
+.schedule-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--epg-border);
+    font-family: var(--font-mono);
+    transition: background 0.2s;
+}
+.schedule-item:nth-child(odd) { background: var(--epg-row-alt); }
+.schedule-item.now-playing {
+    background: rgba(0, 229, 255, 0.12);
+    border-left: 3px solid var(--epg-cyan);
+}
+.sched-time {
+    font-size: 18px;
+    color: var(--epg-yellow);
+    min-width: 70px;
+}
+.sched-title {
+    font-size: 18px;
+    color: var(--epg-white);
+    flex: 1;
+}
+.sched-type {
+    font-size: 13px;
+    color: var(--ns-teal);
+    background: rgba(45, 184, 160, 0.15);
+    padding: 2px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.sched-dur {
+    font-size: 14px;
+    color: var(--epg-dim);
+    min-width: 50px;
+    text-align: right;
+}
+
+/* ============================================================
+   OFF-AIR SCREEN
+   ============================================================ */
+#off-air-screen {
+    position: fixed; inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0a0f1a 0%, #0d1b2a 50%, #1b2838 100%);
+}
+#off-air-screen.hidden { display: none; }
+
+.offair-logo {
+    width: 180px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    animation: offair-glow 3s ease-in-out infinite alternate;
+}
+@keyframes offair-glow {
+    0% { filter: drop-shadow(0 0 8px rgba(45,184,160,0.3)); }
+    100% { filter: drop-shadow(0 0 20px rgba(45,184,160,0.6)); }
+}
+.offair-text {
+    font-family: var(--font-mono);
+    font-size: 64px;
+    color: var(--epg-yellow);
+    letter-spacing: 8px;
+    text-shadow: 0 0 20px rgba(255,215,0,0.4);
+    margin-bottom: 8px;
+}
+.offair-sub {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    color: var(--epg-dim);
+    letter-spacing: 2px;
+}
+.offair-hint {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--ns-teal);
+    margin-top: 30px;
+    opacity: 0.7;
+}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+#loading-screen {
+    position: fixed; inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    transition: opacity 0.5s ease;
+}
+#loading-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+.loading-logo {
+    width: 140px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+.loading-text {
+    font-family: var(--font-mono);
+    font-size: 36px;
+    color: var(--ns-teal);
+    letter-spacing: 4px;
+    text-shadow: 0 0 12px rgba(45,184,160,0.5);
+}
+.loading-sub {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--epg-dim);
+    margin-top: 4px;
+    letter-spacing: 2px;
+}
+.loading-spinner {
+    width: 32px; height: 32px;
+    margin-top: 24px;
+    border: 3px solid rgba(45,184,160,0.2);
+    border-top-color: var(--ns-teal);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   SCROLLBAR STYLING
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,215,0,0.5); }

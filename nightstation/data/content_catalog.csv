@@ -1,0 +1,11 @@
+id,title,source_type,source_id,duration_min,content_type,tags,series,season,episode,rating,description
+ns-s01,Nightstation Ident - Raccoon,youtube,dQw4w9WgXcQ,0.25,stinger,"nightstation,ident,raccoon",,,TV-G,Dotcoon mascot station ident
+ns-s02,Nightstation Ident - Static,youtube,dQw4w9WgXcQ,0.15,stinger,"nightstation,ident,static",,,TV-G,Retro static transition ident
+ns-b01,Nightstation Promo - Welcome,youtube,dQw4w9WgXcQ,1,bumper,"nightstation,promo,welcome",,,TV-G,Welcome to Nightstation bumper
+ns-live01,Lofi Girl - Chillhop,youtube,jfKfPfyJRdk,180,music,"lofi,chillhop,chill,ambient,music",,,TV-G,Lofi Girl 24/7 stream
+ns-demo01,Big Buck Bunny,youtube,aqz-KE-bpKQ,10,animated_short,"animation,comedy,opensource,bunny",,,TV-G,Open-source animated short film
+ns-demo02,Sintel,youtube,eRsGyueVLvQ,15,animated_short,"animation,drama,dragon,fantasy",,,TV-PG,Blender animated short film
+ns-demo03,Tears of Steel,youtube,OHOpb2fS-cM,12,short_film,"scifi,robots,drama,blender",,,TV-14,Sci-fi short film by Blender
+ns-demo04,Synthwave Retro Mix,youtube,4xDzrJKXOOY,60,music,"synthwave,retro,electronic,80s,chill",,,TV-G,Synthwave retro music mix
+ns-demo05,Vaporwave Aesthetic,youtube,aQkPcPqTq4M,45,music,"vaporwave,retro,aesthetic,electronic",,,TV-G,Vaporwave music compilation
+ns-demo06,90s TV Commercials,youtube,lXMskKTw3Bc,30,series,"90s,commercials,nostalgia,retro",,,TV-G,Classic 90s TV commercial compilation
